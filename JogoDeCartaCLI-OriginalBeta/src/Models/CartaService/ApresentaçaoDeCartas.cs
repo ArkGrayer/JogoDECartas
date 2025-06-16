@@ -12,30 +12,55 @@ namespace JogoDeCartaCLI_OriginalBeta.src.Models.CartaService
         public Array ArrayCartas;
         public Carta Carta;  
 
-        public ApresentacaoDeCartas(List<Carta> lista,Carta carta,Array arrayDeCarta) 
+        public ApresentacaoDeCartas(Array x) 
         {
-            ListaDeCartas = lista;
-            ArrayCartas = arrayDeCarta;
-            Carta = carta;
-
+            ArrayCartas = x;
         }
+        public ApresentacaoDeCartas(List<Carta> x) 
+        {
+            ListaDeCartas = x;
+        }
+        public ApresentacaoDeCartas(Carta x) 
+        {
+            Carta = x;
+        }
+        
+        public ApresentacaoDeCartas()
+        {
+        }
+
         public void MostrarCarta(Carta carta)
         {
             Console.ForegroundColor = ConsoleColor.Yellow;
             Console.WriteLine($"TITULO: {carta.Titulo}");
             Console.WriteLine($"DESCRIÇÃO: {carta.Descricao}");
             Console.WriteLine($"Tipo de Dano: {carta.TipoDeDano.ToString()}");
-            Console.WriteLine($"Dano: \u00b1[32m{carta.Dano}\u00b1[0m");
+            Console.WriteLine($"Dano: {carta.Dano}");
             Console.ResetColor();
-
         }
-        public  void PrintarListaDeCartas()
+        public void PrintarListaDeCartas()
         {
-            foreach (var item in ListaDeCartas )
+            int c = 1;
+            foreach (Carta item in ListaDeCartas )
             {
                 Console.ForegroundColor = ConsoleColor.Yellow;
-                Console.WriteLine($"TITULO:{item.Titulo}\nDESCRIÇÂO:{item.Descricao}\nDANO:{item.Dano}\n");
+                Console.WriteLine($"{c}:\nTITULO:{item.Titulo}\nDESCRIÇÂO:{item.Descricao}\nDANO:{item.Dano}\nTipo De Carta:{item.TipoDeDano.ToString()}\n");
+                c++;
             }
+        }
+        public void PrintarArrayDeCartas()
+        {
+            int c = 1;
+            foreach (Carta item in ArrayCartas )
+            {
+                Console.ForegroundColor = ConsoleColor.Yellow;
+                Console.WriteLine($"{c}:\nTITULO:{item.Titulo}\nDESCRIÇÂO:{item.Descricao}\nDANO:{item.Dano}\nTipo De Carta:{item.TipoDeDano.ToString()}\n");
+                c++;
+            }
+        }
+        public override string ToString()
+        {
+            return $"Nome:{Carta.Titulo}\nDescrição:{Carta.Descricao}\nTipo de dano:{Carta.TipoDeDano}\nDano";
         }
     }
 }
